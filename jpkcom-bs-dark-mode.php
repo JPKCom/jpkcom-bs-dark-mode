@@ -3,15 +3,15 @@
 Plugin Name: JPKCom Bootstrap 5 Dark Mode Switch
 Plugin URI: https://github.com/JPKCom/jpkcom-bs-dark-mode
 Description: Shortcode [jpkcom-bs-dark-mode] and JS for Bootstrap 5 Dark Mode Switch.
-Version: 2.0.11
+Version: 2.0.12
 Author: Jean Pierre Kolb <jpk@jpkc.com>
 Author URI: https://www.jpkc.com
 Contributors: JPKCom
 Tags: Bootstrap, Color, Theme, Shortcode, Gutenberg
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 2.0.11
+Stable tag: 2.0.12
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Update URI: https://github.com/JPKCom/jpkcom-bs-dark-mode
@@ -30,7 +30,7 @@ if ( ! defined( constant_name: 'WPINC' ) ) {
  * @since 2.0.3
  */
 if ( ! defined( 'JPKCOM_BS_DARK_MODE_VERSION' ) ) {
-    define( 'JPKCOM_BS_DARK_MODE_VERSION', '2.0.11' );
+    define( 'JPKCOM_BS_DARK_MODE_VERSION', '2.0.12' );
 }
 
 
