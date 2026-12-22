@@ -120,7 +120,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_JPKCOM_BS_DARK_MODE_VERSION">JPKCOM_BS_DARK_MODE_VERSION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;2.0.12&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;2.1.0&#039;                            </span>
 </dt>
 
     </dl>
@@ -137,7 +137,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_bs_dark_mode_switch">jpkcom_bs_dark_mode_switch()</a>
     <span>
-                                &nbsp;: void    </span>
+                                &nbsp;: string    </span>
 </dt>
 <dd>Render the Bootstrap 5 dark mode switch and its toggle script.</dd>
 
@@ -160,7 +160,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="jpkcom-bs-dark-mode.php"><a href="files/jpkcom-bs-dark-mode.html">jpkcom-bs-dark-mode.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">33</span>
+    <span class="phpdocumentor-element-found-in__line">35</span>
 
     </aside>
 
@@ -170,7 +170,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">JPKCOM_BS_DARK_MODE_VERSION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;2.0.12&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;2.1.0&#039;</span>
 </code>
 
 
@@ -197,7 +197,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="jpkcom-bs-dark-mode.php"><a href="files/jpkcom-bs-dark-mode.html">jpkcom-bs-dark-mode.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">77</span>
+    <span class="phpdocumentor-element-found-in__line">92</span>
 
     </aside>
 
@@ -206,11 +206,20 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">jpkcom_bs_dark_mode_switch</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">jpkcom_bs_dark_mode_switch</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
-        <section class="phpdocumentor-description"><p>Registered for the <code class="prettyprint">[jpkcom-bs-dark-mode]</code> shortcode. Outputs a Bootstrap
+        <section class="phpdocumentor-description"><p>Registered for the <code class="prettyprint">[jpkcom-bs-dark-mode]</code> shortcode. Returns a Bootstrap
 form-switch and persists the selected theme in <code class="prettyprint">localStorage</code> (<code class="prettyprint">bsTheme</code>),
 defaulting to dark mode.</p>
+<p>The first switch keeps the id <code class="prettyprint">darkModeSwitch</code>, further ones get a number.
+WordPress may render the shortcode once without showing the result (an
+excerpt, a meta description), and the visible switch then is not number
+one: the script gives the id back when no element on the page has it.</p>
+<p>Every instance carries the script for the same reason; the script itself
+runs once per page and serves all switches. It must not contain blank
+lines: in a block template the markup passes through wpautop(), which
+would put a paragraph into the script there. The input and its label stay
+on one line because wpautop() turns a line break between them into <br>.</p>
 </section>
 
     
@@ -228,9 +237,24 @@ defaulting to dark mode.</p>
                                             <span class="phpdocumentor-tag-link">1.0.0</span>
                                                                                                         
                                     </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">2.1.0</span>
+                                                                                                            <section class="phpdocumentor-description"><p>Returns the markup instead of printing it, unique ids,
+translatable label.</p>
+</section>
+
+                                    </dd>
                         </dl>
 
-    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Switch markup and script.</p>
+</section>
+
+            </section>
+
 </article>
             </section>
 

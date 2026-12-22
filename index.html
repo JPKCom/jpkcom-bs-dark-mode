@@ -101,7 +101,7 @@ Switch<br />
 https://github.com/JPKCom/jpkcom-bs-dark-mode<br />
 <strong>Description:</strong> Shortcode [jpkcom-bs-dark-mode] and JS for
 Bootstrap 5 Dark Mode Switch.<br />
-<strong>Version:</strong> 2.0.12<br />
+<strong>Version:</strong> 2.1.0<br />
 <strong>Author:</strong> Jean Pierre Kolb <a href="mailto:jpk@jpkc.com"
 class="email">jpk@jpkc.com</a><br />
 <strong>Author URI:</strong> https://www.jpkc.com<br />
@@ -111,10 +111,11 @@ Gutenberg<br />
 <strong>Requires at least:</strong> 6.9<br />
 <strong>Tested up to:</strong> 7.2<br />
 <strong>Requires PHP:</strong> 8.3<br />
-<strong>Stable tag:</strong> 2.0.12<br />
+<strong>Stable tag:</strong> 2.1.0<br />
 <strong>License:</strong> GPL-2.0-or-later<br />
 <strong>License URI:</strong>
 https://www.gnu.org/licenses/gpl-2.0.html<br />
+<strong>Text Domain:</strong> jpkcom-bs-dark-mode<br />
 <strong>Update URI:</strong>
 https://github.com/JPKCom/jpkcom-bs-dark-mode</p>
 <p>Shortcode [jpkcom-bs-dark-mode] and JS for Bootstrap 5 Dark Mode
@@ -141,15 +142,60 @@ template.</p>
 <p><strong>For example:</strong></p>
 <pre><code>[jpkcom-bs-dark-mode]</code></pre>
 <p>You can also use this together with <code>do_shortcode()</code> in
-your templates.</p>
+your templates. The shortcode returns the markup, so the template has to
+print it with <code>echo</code>.</p>
 <p>See https://developer.wordpress.org/reference/functions/do_shortcode/
 for more information about this.</p>
 <p><strong>For example:</strong></p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">echo</span> do_shortcode( <span class="st">&#39;[jpkcom-bs-dark-mode]&#39;</span> )<span class="ot">;</span></span></code></pre></div>
+<h3 id="can-i-use-more-than-one-switch-on-a-page">Can I use more than
+one switch on a page?</h3>
+<p>Yes. All switches on a page change together. The first one has the id
+<code>darkModeSwitch</code>, further ones <code>darkModeSwitch-2</code>,
+<code>darkModeSwitch-3</code> and so on.</p>
 <h2 id="changelog">Changelog</h2>
-<h3 id="section">2.0.12</h3>
+<h3 id="section">2.1.0</h3>
+<ul>
+<li>Fixed: the shortcode printed the switch instead of returning it.
+Used in post content, the switch appeared before the
+<code>&lt;!DOCTYPE html&gt;</code> of the page (block themes) or above
+the content instead of at its position, saving the post in the block
+editor received an invalid response, and the RSS feed was no longer
+valid XML. The switch now appears where the shortcode stands</li>
+<li>Changed: a template that calls
+<code>do_shortcode( '[jpkcom-bs-dark-mode]' )</code> or
+<code>jpkcom_bs_dark_mode_switch()</code> <strong>without</strong>
+<code>echo</code> relied on the direct output and no longer shows the
+switch. Add <code>echo</code> there. The documented form
+<code>echo do_shortcode( ... )</code> works as before</li>
+<li>Fixed: two switches on one page had the same id and only the first
+one worked. Further switches now get their own id, and all switches on a
+page change together. The first one keeps the id
+<code>darkModeSwitch</code>, so existing CSS still applies</li>
+<li>Added: the label “Dark Mode” can be translated (text domain
+<code>jpkcom-bs-dark-mode</code>). The bundled German translation keeps
+the wording “Dark Mode”, so nothing changes on German sites</li>
+<li>Fixed: every JPKCom plugin looked up the address of the update
+server on every page view. That normally takes milliseconds, but while
+the name service (DNS) of the server did not answer, each plugin delayed
+every page by up to ten seconds. The lookup now only happens when
+updates are actually requested (updater 1.5.2)</li>
+<li>Fixed: after a failed request to the update server, “View details”
+and a clicked update of a JPKCom plugin were refused for up to an hour
+with a message about a failed security verification, and
+<code>wp plugin update &lt;plugin&gt;</code> answered “already updated”.
+All three now ask the server again, and say that the update information
+is not available if that is the reason;
+<code>wp plugin update &lt;plugin&gt;</code> then ends with an error
+(exit code 1) instead of success. The checksum check of every package is
+unchanged</li>
+<li>Added: “Check again” on the Updates screen now also asks for new
+versions of the JPKCom plugins. Until now a new release could take up to
+30 hours to appear there</li>
+</ul>
+<h3 id="section-1">2.0.12</h3>
 <ul>
 <li>Fixed: a JPKCom plugin installed as a Git worktree or submodule,
 where <code>.git</code> is a file rather than a folder, is now
@@ -159,7 +205,7 @@ release package, which would have replaced the working tree. WordPress
 <li>Changed: <code>Tested up to</code> raised to WordPress 7.2 (tested
 against 7.2-RC6), and tested with WP-CLI 3.0.1</li>
 </ul>
-<h3 id="section-1">2.0.11</h3>
+<h3 id="section-2">2.0.11</h3>
 <ul>
 <li>Added: updates for inactive JPKCom plugins. WordPress never runs the
 code of a deactivated plugin, so its own updater never ran and it was
@@ -182,14 +228,14 @@ the renamed folder. Update information is fetched only for users who can
 update plugins, in WordPress’s update cron and in WP-CLI, never for
 anonymous visitors</li>
 </ul>
-<h3 id="section-2">2.0.10</h3>
+<h3 id="section-3">2.0.10</h3>
 <ul>
 <li>Added: a plugin icon. The update manifest now points WordPress to
 the JPKCom logo, so the Updates screen (Dashboard → Updates) shows it
 next to this plugin instead of the generic pattern wordpress.org
 generates from the slug</li>
 </ul>
-<h3 id="section-3">2.0.9</h3>
+<h3 id="section-4">2.0.9</h3>
 <ul>
 <li>Security: the plugin header now carries
 <code>Update URI: https://github.com/JPKCom/jpkcom-bs-dark-mode</code>.
@@ -209,7 +255,7 @@ executing whatever phpdoc.org serves that day. No effect on the shipped
 plugin</li>
 <li>CI: <code>shivammathur/setup-php</code> pinned to 2.40.0</li>
 </ul>
-<h3 id="section-4">2.0.8</h3>
+<h3 id="section-5">2.0.8</h3>
 <ul>
 <li>Fixed: the update manifest no longer reports
 <code>network: true</code> for this plugin. The generator defaulted a
@@ -225,7 +271,7 @@ repository are now English throughout, and the developer notes in
 <code>CLAUDE.md</code> were translated and trimmed. No effect on the
 shipped plugin</li>
 </ul>
-<h3 id="section-5">2.0.7</h3>
+<h3 id="section-6">2.0.7</h3>
 <ul>
 <li>Changed: <code>Tested up to</code> raised to WordPress 7.1</li>
 <li>Changed: the bundled updater’s runtime floor now matches the
@@ -237,7 +283,7 @@ and <code>tested</code> now say 6.9 and 7.1. They only apply when the
 README metadata cannot be read, but a stale fallback would have
 published a minimum the plugin no longer supports</li>
 </ul>
-<h3 id="section-6">2.0.6</h3>
+<h3 id="section-7">2.0.6</h3>
 <ul>
 <li>Added: plugin banners (<code>assets/banner-1544x500.avif</code>,
 <code>assets/banner-772x250.avif</code>) — a plain <code>#3c4955</code>
@@ -245,7 +291,7 @@ surface with no lettering. The update manifest already advertised these
 two URLs, but nothing was published under them, so the plugin card in
 wp-admin had a broken banner</li>
 </ul>
-<h3 id="section-7">2.0.5</h3>
+<h3 id="section-8">2.0.5</h3>
 <ul>
 <li>CI: the release step no longer copies the staging directory into
 itself, so the ZIP has no empty
@@ -258,7 +304,7 @@ to full commit SHAs</li>
 <li>CI: security and regression tests now run on every pull request,
 where a plugin has them</li>
 </ul>
-<h3 id="section-8">2.0.4</h3>
+<h3 id="section-9">2.0.4</h3>
 <ul>
 <li>Security: update packages are now verified <em>before</em>
 installation — the verified file is handed to WordPress instead of being
@@ -283,7 +329,7 @@ instead of being retried on every admin request</li>
 <li>Added: CI workflow on every pull request (PHP lint, named-argument
 check, YAML validation, action-pinning guard)</li>
 </ul>
-<h3 id="section-9">2.0.3</h3>
+<h3 id="section-10">2.0.3</h3>
 <ul>
 <li>Added secure self-hosted plugin updates via GitHub with SHA256
 checksum verification</li>
@@ -298,20 +344,20 @@ gh-pages on release</li>
 <li>Hardening: enabled <code>declare(strict_types=1)</code> and
 documented the shortcode callback</li>
 </ul>
-<h3 id="section-10">2.0.2</h3>
+<h3 id="section-11">2.0.2</h3>
 <ul>
 <li>Tested up to WP v6.8</li>
 </ul>
-<h3 id="section-11">2.0.1</h3>
+<h3 id="section-12">2.0.1</h3>
 <ul>
 <li>Fix Stable tag</li>
 </ul>
-<h3 id="section-12">2.0.0</h3>
+<h3 id="section-13">2.0.0</h3>
 <ul>
 <li>Added README.md</li>
 <li>Plugin meta data update</li>
 </ul>
-<h3 id="section-13">1.0.0</h3>
+<h3 id="section-14">1.0.0</h3>
 <ul>
 <li>Initial Release</li>
 </ul>
