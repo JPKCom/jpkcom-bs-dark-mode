@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom Bootstrap 5 Dark Mode Switch  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-bs-dark-mode  
 **Description:** Shortcode [jpkcom-bs-dark-mode] and JS for Bootstrap 5 Dark Mode Switch.  
-**Version:** 2.0.12  
+**Version:** 2.1.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com  
 **Contributors:** JPKCom  
@@ -11,7 +11,7 @@
 **Requires at least:** 6.9  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 2.0.12  
+**Stable tag:** 2.1.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** jpkcom-bs-dark-mode  
@@ -68,7 +68,7 @@ Yes. All switches on a page change together. The first one has the id `darkModeS
 
 ## Changelog
 
-### 2.1.0 (unreleased)
+### 2.1.0
 * Fixed: the shortcode printed the switch instead of returning it. Used in post content, the switch appeared before the `<!DOCTYPE html>` of the page (block themes) or above the content instead of at its position, saving the post in the block editor received an invalid response, and the RSS feed was no longer valid XML. The switch now appears where the shortcode stands
 * Changed: a template that calls `do_shortcode( '[jpkcom-bs-dark-mode]' )` or `jpkcom_bs_dark_mode_switch()` **without** `echo` relied on the direct output and no longer shows the switch. Add `echo` there. The documented form `echo do_shortcode( ... )` works as before
 * Fixed: two switches on one page had the same id and only the first one worked. Further switches now get their own id, and all switches on a page change together. The first one keeps the id `darkModeSwitch`, so existing CSS still applies
