@@ -1,0 +1,66 @@
+# Copyright (C) 2026 Jean Pierre Kolb <jpk@jpkc.com>
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T09:47:01+00:00\n"
+"Project-Id-Version: JPKCom Bootstrap 5 Dark Mode Switch 2.0.12\n"
+"Report-Msgid-Bugs-To: https://github.com/JPKCom/jpkcom-bs-dark-mode/issues\n"
+"X-Domain: jpkcom-bs-dark-mode\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: jpkcom-bs-dark-mode.php:3
+msgid "JPKCom Bootstrap 5 Dark Mode Switch"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: jpkcom-bs-dark-mode.php:4
+msgid "https://github.com/JPKCom/jpkcom-bs-dark-mode"
+msgstr ""
+
+#. Description of the plugin
+#: jpkcom-bs-dark-mode.php:5
+msgid "Shortcode [jpkcom-bs-dark-mode] and JS for Bootstrap 5 Dark Mode Switch."
+msgstr ""
+
+#. Author of the plugin
+#: jpkcom-bs-dark-mode.php:7
+msgid "Jean Pierre Kolb <jpk@jpkc.com>"
+msgstr ""
+
+#. Author URI of the plugin
+#: jpkcom-bs-dark-mode.php:8
+msgid "https://www.jpkc.com"
+msgstr ""
+
+#: includes/class-plugin-updater.php:744
+#: includes/class-plugin-updater.php:1114
+#: includes/class-plugin-updater.php:1149
+msgid "Security verification failed: the update manifest could not be loaded, so the package cannot be verified."
+msgstr ""
+
+#: includes/class-plugin-updater.php:1121
+msgid "Security verification failed: the update manifest contains no SHA-256 checksum, so the package cannot be verified."
+msgstr ""
+
+#. translators: %s: Error message from the failed download
+#: includes/class-plugin-updater.php:1161
+#, php-format
+msgid "Download failed: %s"
+msgstr ""
+
+#. translators: 1: expected SHA-256 hash, 2: calculated SHA-256 hash
+#: includes/class-plugin-updater.php:1226
+#, php-format
+msgid "Security verification failed: Plugin checksum mismatch. Expected: %1$s, Got: %2$s"
+msgstr ""
+
+#: jpkcom-bs-dark-mode.php:98
+msgid "Dark Mode"
+msgstr ""

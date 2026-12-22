@@ -14,6 +14,7 @@
 **Stable tag:** 2.0.12  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
+**Text Domain:** jpkcom-bs-dark-mode  
 **Update URI:** https://github.com/JPKCom/jpkcom-bs-dark-mode
 
 Shortcode [jpkcom-bs-dark-mode] and JS for Bootstrap 5 Dark Mode Switch.
@@ -49,7 +50,7 @@ Use `[jpkcom-bs-dark-mode]` in your content or template.
 [jpkcom-bs-dark-mode]
 ```
 
-You can also use this together with `do_shortcode()` in your templates.
+You can also use this together with `do_shortcode()` in your templates. The shortcode returns the markup, so the template has to print it with `echo`.
 
 See https://developer.wordpress.org/reference/functions/do_shortcode/ for more information about this.
 
@@ -60,8 +61,18 @@ See https://developer.wordpress.org/reference/functions/do_shortcode/ for more i
 echo do_shortcode( '[jpkcom-bs-dark-mode]' );
 ```
 
+### Can I use more than one switch on a page?
+
+Yes. All switches on a page change together. The first one has the id `darkModeSwitch`, further ones `darkModeSwitch-2`, `darkModeSwitch-3` and so on.
+
 
 ## Changelog
+
+### 2.1.0 (unreleased)
+* Fixed: the shortcode printed the switch instead of returning it. Used in post content, the switch appeared before the `<!DOCTYPE html>` of the page (block themes) or above the content instead of at its position, saving the post in the block editor received an invalid response, and the RSS feed was no longer valid XML. The switch now appears where the shortcode stands
+* Changed: a template that calls `do_shortcode( '[jpkcom-bs-dark-mode]' )` or `jpkcom_bs_dark_mode_switch()` **without** `echo` relied on the direct output and no longer shows the switch. Add `echo` there. The documented form `echo do_shortcode( ... )` works as before
+* Fixed: two switches on one page had the same id and only the first one worked. Further switches now get their own id, and all switches on a page change together. The first one keeps the id `darkModeSwitch`, so existing CSS still applies
+* Added: the label "Dark Mode" can be translated (text domain `jpkcom-bs-dark-mode`). The bundled German translation keeps the wording "Dark Mode", so nothing changes on German sites
 
 ### 2.0.12
 * Fixed: a JPKCom plugin installed as a Git worktree or submodule, where `.git` is a file rather than a folder, is now recognised as a version-control checkout and is no longer offered the release package, which would have replaced the working tree. WordPress 7.2's own automatic updater checks the same way (updater 1.5.1)

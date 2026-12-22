@@ -4,7 +4,7 @@
 
 Registers the `[jpkcom-bs-dark-mode]` shortcode, which outputs a Bootstrap 5 form-switch plus inline JavaScript that toggles `data-bs-theme` on `<html>` and persists the choice in `localStorage` (`bsTheme`), defaulting to dark.
 
-- **Text Domain:** `jpkcom-bs-dark-mode` (no header declared, defaults to slug; only used by the shared updater)
+- **Text Domain:** `jpkcom-bs-dark-mode`, `Domain Path: /languages` (since 2.1.0). WordPress registers the path from the headers, so there is no `load_plugin_textdomain()` call
 - **Min PHP:** 8.3 | **Min WP:** 6.9
 - **Network:** not network-only (no `Network:` header)
 
@@ -18,7 +18,7 @@ Main file (jpkcom-bs-dark-mode.php)
 ├── Plugin header
 ├── JPKCOM_BS_DARK_MODE_VERSION constant
 ├── init @ priority 5: boot JPKComGitPluginUpdater
-├── jpkcom_bs_dark_mode_switch() : void  → echoes switch markup + toggle script
+├── jpkcom_bs_dark_mode_switch() : string  → returns switch markup + toggle script
 └── add_shortcode( 'jpkcom-bs-dark-mode', 'jpkcom_bs_dark_mode_switch' )
 ```
 
@@ -30,7 +30,14 @@ Main file (jpkcom-bs-dark-mode.php)
 |-----------|----------|--------|
 | `[jpkcom-bs-dark-mode]` | `jpkcom_bs_dark_mode_switch()` | Bootstrap form-switch + JS that sets `data-bs-theme` and stores `bsTheme` in `localStorage` |
 
-The callback takes no attributes and echoes its markup (heredoc).
+The callback takes no attributes and **returns** its markup (heredoc). Up to 2.0.12 it echoed, which put the switch before the doctype in block themes and broke REST responses and feeds.
+
+Decisions behind the markup (since 2.1.0):
+
+- **Ids:** the first instance keeps `darkModeSwitch` (sites style it), further ones get `darkModeSwitch-2`, … If WordPress rendered the shortcode once without showing it (excerpt, meta description), the visible switch is not number one; the script then gives `darkModeSwitch` back to the first switch on the page.
+- **Every instance carries the script**, for the same reason: a script printed only with the first instance could be thrown away with it. `window.jpkcomBsDarkMode` makes it run once; it serves all `[data-jpkcom-bs-dark-mode]` inputs.
+- **No blank lines in the script, no line break between input and label.** Inside a block template the markup passes through `wpautop()`, which turns the former into `</p><p>` (a syntax error) and the latter into `<br>`.
+- **German label stays "Dark Mode"** on purpose: the text is visible on customer sites and must not change with an update.
 
 ---
 
@@ -49,6 +56,8 @@ jpkcom-bs-dark-mode/
 ├── jpkcom-bs-dark-mode.php       ← Main: header, constant, shortcode, updater bootstrap
 ├── includes/
 │   └── class-plugin-updater.php  ← GitHub auto-updater (namespace: JPKComBsDarkModeGitUpdate)
+├── languages/                    ← .pot, German (de_DE, de_DE_formal) as .po/.mo/.l10n.php
+├── tests/                        ← Run by CI, excluded from the release ZIP
 ├── .github/workflows/release.yml ← Build ZIP, manifest, PHPDoc, deploy to gh-pages (on tag push)
 ├── phpdoc.xml                    ← phpDocumentor config
 ├── README.md                     ← Public readme (source for the WP plugin modal)
@@ -91,8 +100,14 @@ Triggered by **pushing a `v*` tag**; the workflow creates the GitHub release aut
 ## Security Checklist
 
 - `declare(strict_types=1)` in every PHP file
-- Static markup only (no user input processed)
+- Static markup only (no user input processed); the translated label is escaped with `esc_html__()`
 - Updater: SHA256 verification + URL validation (audited separately)
+
+---
+
+## Tests
+
+`php tests/test-shortcode.php` runs without WordPress: nothing is printed, the markup is returned, ids are unique per instance and match their labels, the label is escaped, and the markup survives `wpautop()`'s splitting rule (no blank lines in the script). Red against 2.0.12. The script itself was checked in Chromium on WordPress 7.2 (one switch, two switches, a discarded first rendering, block template).
 
 ---
 
@@ -100,4 +115,5 @@ Triggered by **pushing a `v*` tag**; the workflow creates the GitHub release aut
 
 1. Bump version in: header `Version:` + `Stable tag:`, `JPKCOM_BS_DARK_MODE_VERSION`, `README.md`, `phpdoc.xml`
 2. Add a `### x.y.z` block to `## Changelog` in `README.md`
-3. Commit, tag `vx.y.z`, push the tag → the workflow builds and publishes everything
+3. If a string changed: update `languages/` (`.pot`, both `.po`, then `.mo` and `.l10n.php`)
+4. Commit, tag `vx.y.z`, push the tag → the workflow builds and publishes everything
